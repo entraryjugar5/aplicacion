@@ -1,532 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cash Counter | Control de Caja</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Inter, Arial, sans-serif;
-  background: #f3f5f9;
-  color: #172033;
-  padding: 25px 15px;
-}
-
-.container {
-  max-width: 680px;
-  margin: auto;
-}
-
-.header {
-  margin-bottom: 24px;
-}
-
-.header h1 {
-  font-size: 28px;
-  font-weight: 800;
-}
-
-.header p {
-  color: #778197;
-  margin-top: 7px;
-  font-size: 14px;
-}
-
-.card {
-  background: white;
-  border-radius: 18px;
-  padding: 22px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.04);
-  margin-bottom: 18px;
-}
-
-.section-title {
-  font-size: 16px;
-  font-weight: 750;
-  margin-bottom: 18px;
-}
-
-.money-row {
-  display: grid;
-  grid-template-columns: 1fr 105px 115px;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #edf0f5;
-}
-
-.money-row:last-child {
-  border-bottom: none;
-}
-
-.denomination {
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.denomination small {
-  display: block;
-  color: #929bad;
-  font-size: 11px;
-  font-weight: 400;
-  margin-top: 3px;
-}
-
-input {
-  width: 100%;
-  border: 1px solid #e0e5ed;
-  background: #f9fafc;
-  border-radius: 9px;
-  padding: 11px 8px;
-  font-size: 16px;
-  text-align: center;
-  outline: none;
-}
-
-input:focus {
-  border-color: #2563eb;
-  background: white;
-}
-
-.subtotal {
-  text-align: right;
-  font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.movement {
-  margin-bottom: 16px;
-}
-
-.movement:last-child {
-  margin-bottom: 0;
-}
-
-.movement label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.movement input {
-  text-align: left;
-  padding: 13px;
-}
-
-.income label {
-  color: #16834c;
-}
-
-.expense label {
-  color: #dc4444;
-}
-
-.payment label {
-  color: #34445e;
-}
-
-.total-card {
-  background: #102b25;
-  color: white;
-  border-radius: 18px;
-  padding: 25px;
-  margin-bottom: 18px;
-}
-
-.total-card .label {
-  color: #b4d4c9;
-  font-size: 13px;
-}
-
-.total {
-  font-size: 35px;
-  font-weight: 800;
-  margin-top: 8px;
-  letter-spacing: -1px;
-}
-
-.summary {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid #365148;
-  color: #c9ded7;
-  font-size: 13px;
-}
-
-.results {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.result-box {
-  background: #f7f8fb;
-  border: 1px solid #edf0f5;
-  border-radius: 13px;
-  padding: 16px;
-  min-width: 0;
-}
-
-.result-box span {
-  display: block;
-  color: #778197;
-  font-size: 11px;
-  font-weight: 700;
-  margin-bottom: 9px;
-}
-
-.result-box strong {
-  display: block;
-  font-size: 18px;
-  overflow-wrap: anywhere;
-}
-
-.result-box.cash {
-  background: #eaf6ef;
-  border-color: #d5eddf;
-}
-
-.result-box.cash strong {
-  color: #16834c;
-}
-
-.result-box.card-result strong {
-  color: #2563eb;
-}
-
-.result-box.credit strong {
-  color: #a46b18;
-}
-
-.result-box.transfer strong {
-  color: #7850bb;
-}
-
-.total-general {
-  background: #172d49;
-  color: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin-top: 14px;
-}
-
-.total-general span {
-  color: #c2d0e3;
-  font-size: 12px;
-}
-
-.total-general strong {
-  display: block;
-  font-size: 27px;
-  margin-top: 7px;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-button {
-  border: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.print {
-  background: #2563eb;
-  color: white;
-}
-
-.clear {
-  background: #feecec;
-  color: #dc3636;
-}
-
-.footer {
-  text-align: center;
-  color: #9aa3b3;
-  font-size: 11px;
-  margin-top: 25px;
-}
-
-@media(max-width:420px) {
-  .money-row {
-    grid-template-columns: 1fr 72px 92px;
-    gap: 7px;
-  }
-
-  .total {
-    font-size: 29px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .result-box strong {
-    font-size: 16px;
-  }
-}
-
-@media print {
-  body {
-    background: white;
-    padding: 0;
-  }
-
-  .container {
-    max-width: 100%;
-  }
-
-  .card, .total-card {
-    box-shadow: none;
-    break-inside: avoid;
-  }
-
-  .actions {
-    display: none;
-  }
-
-  .footer {
-    margin-top: 30px;
-  }
-
-  input {
-    border: none;
-    background: white;
-  }
-}
-  
-/* ===== DASHBOARD RESPONSIVE ===== */
-
-.container {
-  max-width: 1250px;
-  margin: auto;
-}
-
-.dashboard {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.left-column,
-.right-column {
-  min-width: 0;
-}
-
-.right-column {
-  display: grid;
-  gap: 18px;
-}
-
-.card {
-  margin-bottom: 0;
-}
-
-/* Resumen horizontal */
-.results {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.result-box {
-  min-width: 0;
-  padding: 17px 12px;
-}
-
-.result-box strong {
-  font-size: clamp(14px, 1.3vw, 19px);
-  overflow-wrap: anywhere;
-}
-
-/* Billetes */
-.money-row {
-  grid-template-columns: minmax(0, 1fr) 95px minmax(90px, 115px);
-}
-
-/* Pantallas medianas */
-@media (max-width: 900px) {
-  .dashboard {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  .results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Móviles */
-@media (max-width: 650px) {
-  body {
-    padding: 18px 12px;
-  }
-
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
-
-  .results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .right-column {
-    gap: 14px;
-  }
-
-  .money-row {
-    grid-template-columns: minmax(0, 1fr) 72px 92px;
-    gap: 7px;
-  }
-
-  .actions {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#f3f5f9;color:#172033;padding:25px 15px}
+.container{width:100%;max-width:1250px;margin:auto}
+.header{margin-bottom:24px}
+.header h1{font-size:28px;font-weight:800}
+.header p{color:#778197;margin-top:7px;font-size:14px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.left-column,.right-column{min-width:0}
+.right-column{display:grid;gap:18px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 5px 25px rgba(0,0,0,.04);margin-bottom:0}
+.section-title{font-size:16px;font-weight:750;margin-bottom:18px}
+.money-row{display:grid;grid-template-columns:minmax(0,1fr) 95px minmax(90px,115px);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f5}
+.money-row:last-child{border-bottom:none}
+.denomination{font-weight:700;font-size:15px}
+.denomination small{display:block;color:#929bad;font-size:11px;font-weight:400;margin-top:3px}
+input{width:100%;border:1px solid #e0e5ed;background:#f9fafc;color:#172033;-webkit-text-fill-color:#172033;caret-color:#2563eb;border-radius:9px;padding:11px 8px;font-size:16px;text-align:center;outline:none}
+input::placeholder{color:#929bad;-webkit-text-fill-color:#929bad;opacity:1}
+input:focus{border-color:#2563eb;background:#fff;color:#172033;-webkit-text-fill-color:#172033}
+.subtotal{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}
+.movement{margin-bottom:16px}
+.movement:last-child{margin-bottom:0}
+.movement label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.movement input{text-align:left;padding:13px}
+.income label{color:#16834c}.expense label{color:#dc4444}.payment label{color:#34445e}
+.total-card{background:#102b25;color:#fff;border-radius:18px;padding:25px;margin:18px 0}
+.total-card .label{color:#b4d4c9;font-size:13px}
+.total{font-size:35px;font-weight:800;margin-top:8px;letter-spacing:-1px}
+.summary{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #365148;color:#c9ded7;font-size:13px}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.result-box{background:#f7f8fb;border:1px solid #edf0f5;border-radius:13px;padding:17px 12px;min-width:0}
+.result-box span{display:block;color:#778197;font-size:11px;font-weight:700;margin-bottom:9px}
+.result-box strong{display:block;font-size:clamp(14px,1.3vw,19px);overflow-wrap:anywhere}
+.result-box.cash{background:#eaf6ef;border-color:#d5eddf}.result-box.cash strong{color:#16834c}
+.result-box.card-result strong{color:#2563eb}.result-box.credit strong{color:#a46b18}.result-box.transfer strong{color:#7850bb}
+.total-general{background:#172d49;color:#fff;padding:20px;border-radius:14px;margin-top:14px}
+.total-general span{color:#c2d0e3;font-size:12px}.total-general strong{display:block;font-size:27px;margin-top:7px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;padding:14px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.print{background:#2563eb;color:#fff}.clear{background:#feecec;color:#dc3636}
+.footer{text-align:center;color:#9aa3b3;font-size:11px;margin-top:25px}
+@media(max-width:900px){.dashboard{grid-template-columns:1fr 1fr;gap:14px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body{padding:18px 12px}.dashboard{grid-template-columns:1fr}.right-column{gap:14px}.money-row{grid-template-columns:minmax(0,1fr) 72px 92px;gap:7px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.total{font-size:29px}.card{padding:16px}.result-box strong{font-size:16px}}
+@media print{body{background:#fff;padding:0}.container{max-width:100%}.card,.total-card{box-shadow:none;break-inside:avoid}.actions{display:none}input{border:0;background:#fff}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-<div class="dashboard">
   <header class="header">
     <h1>Cash Counter</h1>
     <p>Control de caja · Lempiras hondureños</p>
   </header>
 
-  <!-- BILLETES -->
-   <div class="left-column">
-  <div class="card">
-    <div class="section-title">Conteo de billetes</div>
-    <div id="bills"></div>
-  </div>
-  </div>
-  <div class="right-column">
-  <!-- INGRESOS Y EGRESOS -->
-  <div class="card">
-    <div class="section-title">Ingresos y egresos</div>
+  <main class="dashboard">
+    <section class="left-column">
+      <div class="card">
+        <div class="section-title">Conteo de billetes</div>
+        <div id="bills"></div>
+      </div>
+    </section>
 
-    <div class="movement income">
-      <label for="income">+ Ingresos de efectivo (L.)</label>
-      <input type="number" id="income" min="0"
-        step="0.01" placeholder="0.00" oninput="calculate()">
-    </div>
+    <section class="right-column">
+      <div class="card">
+        <div class="section-title">Ingresos y egresos</div>
+        <div class="movement income">
+          <label for="income">+ Ingresos de efectivo (L.)</label>
+          <input type="number" id="income" min="0" step="0.01" placeholder="0.00" oninput="calculate()">
+        </div>
+        <div class="movement expense">
+          <label for="expense">− Egresos de efectivo (L.)</label>
+          <input type="number" id="expense" min="0" step="0.01" placeholder="0.00" oninput="calculate()">
+        </div>
+      </div>
 
-    <div class="movement expense">
-      <label for="expense">− Egresos de efectivo (L.)</label>
-      <input type="number" id="expense" min="0"
-        step="0.01" placeholder="0.00" oninput="calculate()">
-    </div>
-  </div>
+      <div class="card">
+        <div class="section-title">Otros medios de pago</div>
+        <div class="movement payment">
+          <label for="card">Tarjetas (L.)</label>
+          <input type="number" id="card" min="0" step="0.01" placeholder="0.00" oninput="calculate()">
+        </div>
+        <div class="movement payment">
+          <label for="credit">Crédito (L.)</label>
+          <input type="number" id="credit" min="0" step="0.01" placeholder="0.00" oninput="calculate()">
+        </div>
+        <div class="movement payment">
+          <label for="transfer">Transferencias (L.)</label>
+          <input type="number" id="transfer" min="0" step="0.01" placeholder="0.00" oninput="calculate()">
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- OTROS MEDIOS DE PAGO -->
-  <div class="card">
-    <div class="section-title">Otros medios de pago</div>
-
-    <div class="movement payment">
-      <label for="card">Tarjetas (L.)</label>
-      <input type="number" id="card" min="0"
-        step="0.01" placeholder="0.00" oninput="calculate()">
-    </div>
-
-    <div class="movement payment">
-      <label for="credit">Crédito (L.)</label>
-      <input type="number" id="credit" min="0"
-        step="0.01" placeholder="0.00" oninput="calculate()">
-    </div>
-
-    <div class="movement payment">
-      <label for="transfer">Transferencias (L.)</label>
-      <input type="number" id="transfer" min="0"
-        step="0.01" placeholder="0.00" oninput="calculate()">
-    </div>
-  </div>
- </div>
-  <!-- TOTAL EFECTIVO -->
-  <div class="total-card">
+  <section class="total-card">
     <div class="label">TOTAL EN EFECTIVO EN CAJA</div>
     <div class="total" id="cashTotal">L. 0.00</div>
-
     <div class="summary">
       <span id="billCount">0 billetes</span>
       <span id="cashMovement">Ingresos - Egresos: L. 0.00</span>
     </div>
-  </div>
+  </section>
 
-  <!-- RESUMEN -->
-  <div class="card">
+  <section class="card">
     <div class="section-title">Resumen de caja</div>
-
     <div class="results">
-
-      <div class="result-box cash">
-        <span>TOTAL EFECTIVO</span>
-        <strong id="resultCash">L. 0.00</strong>
-      </div>
-
-      <div class="result-box card-result">
-        <span>TOTAL TARJETAS</span>
-        <strong id="resultCard">L. 0.00</strong>
-      </div>
-
-      <div class="result-box credit">
-        <span>TOTAL CRÉDITO</span>
-        <strong id="resultCredit">L. 0.00</strong>
-      </div>
-
-      <div class="result-box transfer">
-        <span>TOTAL TRANSFERENCIAS</span>
-        <strong id="resultTransfer">L. 0.00</strong>
-      </div>
-
+      <div class="result-box cash"><span>TOTAL EFECTIVO</span><strong id="resultCash">L. 0.00</strong></div>
+      <div class="result-box card-result"><span>TOTAL TARJETAS</span><strong id="resultCard">L. 0.00</strong></div>
+      <div class="result-box credit"><span>TOTAL CRÉDITO</span><strong id="resultCredit">L. 0.00</strong></div>
+      <div class="result-box transfer"><span>TOTAL TRANSFERENCIAS</span><strong id="resultTransfer">L. 0.00</strong></div>
     </div>
-
     <div class="total-general">
       <span>TOTAL GENERAL DE OPERACIONES</span>
       <strong id="grandTotal">L. 0.00</strong>
     </div>
+  </section>
+
+  <div class="actions" style="margin-top:18px">
+    <button class="print" onclick="window.print()">Imprimir arqueo</button>
+    <button class="clear" onclick="clearAll()">Limpiar todo</button>
   </div>
-
-  <!-- BOTONES -->
-  <div class="actions">
-    <button class="print" onclick="window.print()">
-      Imprimir arqueo
-    </button>
-
-    <button class="clear" onclick="clearAll()">
-      Limpiar todo
-    </button>
-  </div>
-
-  <div class="footer">
-    CASH COUNTER · CONTROL DE EFECTIVO
-  </div>
-
+  <footer class="footer">CASH COUNTER · CONTROL DE EFECTIVO</footer>
 </div>
-</div>
+
 <script>
-
 const billValues = [500, 200, 100, 50, 20, 10, 5, 2, 1];
 
 function money(n) {
@@ -537,30 +137,15 @@ function money(n) {
 }
 
 function createRows(values) {
-  document.getElementById("bills").innerHTML =
-    values.map((value, index) => `
-      <div class="money-row">
-        <div class="denomination">
-          L. ${value}
-          <small>Billete</small>
-        </div>
-
-        <input
-          type="number"
-          min="0"
-          step="1"
-          value="0"
-          inputmode="numeric"
-          aria-label="Cantidad de billetes de ${value} lempiras"
-          data-value="${value}"
-          oninput="calculate()"
-        >
-
-        <div class="subtotal" id="subtotal-${index}">
-          L. 0.00
-        </div>
-      </div>
-    `).join("");
+  document.getElementById("bills").innerHTML = values.map((value, index) => `
+    <div class="money-row">
+      <div class="denomination">L. ${value}<small>Billete</small></div>
+      <input type="number" min="0" step="1" value="0" inputmode="numeric"
+        aria-label="Cantidad de billetes de ${value} lempiras"
+        data-value="${value}" oninput="calculate()">
+      <div class="subtotal" id="subtotal-${index}">L. 0.00</div>
+    </div>
+  `).join("");
 }
 
 function getAmount(id) {
@@ -568,34 +153,25 @@ function getAmount(id) {
 }
 
 function calculate() {
-
   let billsTotal = 0;
   let billCount = 0;
 
   document.querySelectorAll("#bills input").forEach((input, index) => {
-
     const quantity = Math.max(0, Math.floor(Number(input.value) || 0));
     const value = Number(input.dataset.value);
     const subtotal = quantity * value;
-
     billsTotal += subtotal;
     billCount += quantity;
-
-    document.getElementById(`subtotal-${index}`).textContent =
-      money(subtotal);
+    document.getElementById(`subtotal-${index}`).textContent = money(subtotal);
   });
 
   const income = getAmount("income");
   const expense = getAmount("expense");
-
   const card = getAmount("card");
   const credit = getAmount("credit");
   const transfer = getAmount("transfer");
 
-  // Efectivo físico más ingresos, menos egresos
   const cash = billsTotal + income - expense;
-
-  // Los demás medios de pago no se agregan al efectivo
   const grandTotal = cash + card + credit + transfer;
 
   document.getElementById("cashTotal").textContent = money(cash);
@@ -604,30 +180,18 @@ function calculate() {
   document.getElementById("resultCredit").textContent = money(credit);
   document.getElementById("resultTransfer").textContent = money(transfer);
   document.getElementById("grandTotal").textContent = money(grandTotal);
-
-  document.getElementById("billCount").textContent =
-    billCount + (billCount === 1 ? " billete" : " billetes");
-
-  document.getElementById("cashMovement").textContent =
-    "Ingresos - Egresos: " + money(income - expense);
-
-  document.getElementById("cashTotal").style.color =
-    cash < 0 ? "#ff8585" : "white";
+  document.getElementById("billCount").textContent = billCount + (billCount === 1 ? " billete" : " billetes");
+  document.getElementById("cashMovement").textContent = "Ingresos - Egresos: " + money(income - expense);
+  document.getElementById("cashTotal").style.color = cash < 0 ? "#ff8585" : "white";
 }
 
 function clearAll() {
-
-  document.querySelectorAll("input").forEach(input => {
-    input.value = 0;
-  });
-
+  document.querySelectorAll("input").forEach(input => input.value = 0);
   calculate();
 }
 
 createRows(billValues);
 calculate();
-
 </script>
-
 </body>
 </html>
